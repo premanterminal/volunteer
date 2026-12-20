@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Uji Coba Tools | PremanTerminal</title>
+<meta name="claude:search" content="Formulir pendaftaran volunteer untuk menguji web milik pribadi dengan tools scanner keamanan dan performance test PremanTerminal. Tema merah-hitam wayang dan naga.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#120506;--card:#1d0a0c;--line:#4a1519;--red:#e11d2e;--red2:#ff4a58;--tx:#f5eaea;--mut:#b99a9c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#3a0a10 0,var(--bg) 60%);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 16px 64px}
+.wrap{max-width:720px;margin:0 auto}
+header{text-align:center;margin-bottom:24px}
+header img{width:140px;height:140px;object-fit:contain;border-radius:50%;box-shadow:0 0 40px #e11d2e88}
+h1{font-size:1.5rem;margin:16px 0 4px}
+.quote{color:var(--mut);font-style:italic;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:1.1rem;color:var(--red2)}
+.hint{color:var(--mut);font-size:.85rem;margin:2px 0 8px}
+label.q{display:block;font-weight:600;margin-top:16px}
+.req::after{content:" *";color:var(--red2)}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;padding:10px 12px;margin-top:6px;background:#0d0405;color:var(--tx);border:1px solid var(--line);border-radius:8px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--red)}
+.note{background:#2a0c10;border-left:4px solid var(--red);padding:10px 14px;border-radius:6px;font-size:.9rem;margin-bottom:16px}
+button{width:100%;padding:14px;margin-top:8px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--red),#8b0f1a);color:#fff;font:700 1rem inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:14px;padding:12px;border-radius:8px;display:none}
+#msg.ok{display:block;background:#10311c;border:1px solid #2ea44f}
+#msg.err{display:block;background:#3a0f12;border:1px solid var(--red)}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:24px}
+a{color:var(--red2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="logo.png" alt="Logo PremanTerminal">
+  <h1>Volunteer Uji Coba Tools Scanning &amp; Performance Test</h1>
+  <div class="quote">“With great scanning power, comes great reporting responsibility.”</div>
+</header>
+
+<div class="note">
+  Hola mba/mas IT! 👋 Aku butuh web <b>buatan/milik sendiri</b> (bukan milik instansi, kantor, atau klien) untuk uji coba dua tools open source:
+  <a href="https://github.com/premanterminal/premanterminal-scanner" target="_blank" rel="noopener">scanner</a> dan
+  <a href="https://github.com/premanterminal/premanterminal-performancetest" target="_blank" rel="noopener">performance test</a>.
+  Kamu dapat laporan hasil (temuan + saran perbaikan) gratis via email. Nama, email, dan posisimu dipakai untuk memastikan kepemilikan; setelah form ini ada langkah verifikasi dan <b>tidak ada test sebelum itu selesai</b>.
+  <br><b>⚠️ Jangan isi password, token, atau API key di sini.</b>
+</div>
+
+<form id="f" novalidate>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="card">
+    <h2>1. Siapa kamu?</h2>
+    <label class="q req" for="nama">Nama lengkap</label>
+    <input type="text" id="nama" name="nama" required maxlength="120" autocomplete="name">
+    <label class="q req" for="email">Email</label>
+    <div class="hint">Laporan dikirim ke sini. Idealnya email yang tercantum di webmu atau satu domain dengan webmu.</div>
+    <input type="email" id="email" name="email" required maxlength="160" autocomplete="email">
+    <label class="q" for="sosmed">Username Threads / Instagram (opsional)</label>
+    <input type="text" id="sosmed" name="sosmed" maxlength="80">
+  </div>
+
+  <div class="card">
+    <h2>2. Tentang web kamu</h2>
+    <label class="q req" for="url">Link web</label>
+    <div class="hint">Satu web per pengisian, hanya yang kamu miliki/berhak penuh.</div>
+    <input type="url" id="url" name="url" required placeholder="https://namaweb.com" maxlength="300">
+    <label class="q req">Posisi/peran kamu di web ini</label>
+    <div id="role"></div>
+    <input type="text" id="roleOther" name="roleOther" placeholder="Jelaskan peranmu" maxlength="120" style="display:none">
+    <label class="q" for="bukti">Bukti keterkaitan (opsional, mempercepat verifikasi)</label>
+    <div class="hint">Link halaman About/Contact yang mencantumkan namamu, GitHub, LinkedIn, atau portofolio.</div>
+    <textarea id="bukti" name="bukti" rows="2" maxlength="600"></textarea>
+    <label class="q req" for="hosting">Web dijalankan di mana?</label>
+    <div class="hint">Penting untuk performance test: sebagian hosting melarang load test.</div>
+    <select id="hosting" name="hosting" required>
+      <option value="">Pilih...</option>
+      <option>VPS / server sendiri</option><option>Shared hosting</option>
+      <option>Cloud (AWS / GCP / Azure)</option><option>Platform siap pakai (Vercel / Netlify / dll)</option>
+      <option>Ada Cloudflare / WAF di depannya</option><option>Belum tahu</option>
+    </select>
+    <label class="q" for="stack">Teknologi yang dipakai (opsional)</label>
+    <input type="text" id="stack" name="stack" placeholder="WordPress, Laravel, Next.js..." maxlength="120">
+    <label class="q">Fitur yang perlu dikecualikan dari tes otomatis (opsional)</label>
+    <div id="excl"></div>
+    <label class="q" for="catatan">Catatan lain (opsional)</label>
+    <textarea id="catatan" name="catatan" rows="2" maxlength="600" placeholder="Jam sibuk, bagian yang jangan disentuh, dll"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>3. Tools yang mau dicoba</h2>
+    <label class="q req">Webmu boleh diuji dengan</label>
+    <div class="hint"><b>Scanner:</b> recon, OSINT pasif, port scan, SSL/TLS, scan kerentanan web. Terlihat dan “berisik” di log servermu.<br><b>Performance test:</b> load test k6. Bisa membuat web lambat atau down, dan mode crawl dapat mengirim data dummy ke form.</div>
+    <div id="tools"></div>
+    <label class="q req">Intensitas performance test</label>
+    <div id="inten"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Persetujuan</h2>
+    <div class="hint">Semua pernyataan wajib dicentang.</div>
+    <div id="consent"></div>
+    <label class="opt" style="margin-top:14px"><input type="checkbox" name="studikasus" value="Ya"><span>(Opsional) Hasil anonim, tanpa nama/domain, boleh dijadikan contoh pengembangan tools.</span></label>
+  </div>
+
+  <button type="submit" id="btn">Kirim pendaftaran 🔴</button>
+  <div id="msg" role="status"></div>
+</form>
+<footer>Data hanya dipakai untuk verifikasi dan pengiriman laporan, tidak dijual atau dibagikan, dan bisa diminta hapus kapan saja.</footer>
+</div>
+
+<script>
+const ACCESS_KEY = 'PASTE_ACCESS_KEY_WEB3FORMS_DI_SINI';
+
+const opts = {
+  role: ['Pemilik web','Pembuat/developer web milik pribadi','Admin/pengelola web milik pribadi','Lainnya'],
+  excl: ['Form yang mengirim email/WhatsApp/SMS','Pembayaran / checkout','Login/OTP','Form yang menulis ke database produksi'],
+  tools: ['Scanner (premanterminal-scanner)','Performance test (premanterminal-performancetest)'],
+  inten: ['Baseline saja (ringan, sekitar 5 virtual user)','Baseline + spike (sampai sekitar 200 virtual user)','Semua, termasuk soak 30 menit dan stress sampai sekitar 400 virtual user','Belum yakin, tentukan bareng setelah verifikasi','Tidak memilih performance test'],
+  consent: [
+    'Web di atas milikku/buatanku sendiri, BUKAN milik instansi, kantor, atau klien. Aku berhak penuh memberi izin pengujian.',
+    'Aku mengizinkan pengujian sesuai tools dan intensitas yang kupilih, hanya setelah verifikasi kepemilikan selesai.',
+    'Aku bersedia verifikasi tambahan (memasang file, meta tag, atau TXT record berisi kode dari email).',
+    'Aku paham pengujian dapat menimbulkan beban/downtime, data dummy, dan catatan di log server. Aku sudah punya backup atau menerima risikonya, dan sudah mengecek aturan hosting.',
+    'Aku paham tools masih tahap pengembangan: hasil bersifat heuristik dan bisa false positive/negative, bukan jaminan web bebas celah.',
+    'Datanya hanya dipakai untuk verifikasi dan pengiriman laporan.'
+  ]
+};
+function render(id, name, type, req) {
+  document.getElementById(id).innerHTML = opts[id].map(v =>
+    `<label class="opt"><input type="${type}" name="${name}" value="${v.replace(/"/g,'&quot;')}"${req?' required':''}><span>${v}</span></label>`).join('');
+}
+render('role','role','radio',true);
+render('excl','excl','checkbox',false);
+render('tools','tools','checkbox',false);
+render('inten','inten','radio',true);
+render('consent','consent','checkbox',true);
+
+const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = document.getElementById('btn');
+f.addEventListener('change', () => {
+  const r = f.querySelector('input[name=role]:checked');
+  document.getElementById('roleOther').style.display = r && r.value === 'Lainnya' ? 'block' : 'none';
+});
+function show(cls, t) { msg.className = cls; msg.textContent = t; msg.scrollIntoView({behavior:'smooth', block:'center'}); }
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (!f.querySelectorAll('input[name=tools]:checked').length) { show('err', 'Pilih minimal satu tool yang boleh dipakai.'); return; }
+  const role = f.querySelector('input[name=role]:checked').value;
+  if (role === 'Lainnya' && !f.roleOther.value.trim()) { show('err', 'Jelaskan peranmu pada kolom “Lainnya”.'); return; }
+  if (ACCESS_KEY.startsWith('PASTE_')) { show('err', 'Access key belum diisi. Edit konstanta ACCESS_KEY di index.html.'); return; }
+  if (f.website.value) { f.style.display = 'none'; show('ok', 'Terima kasih!'); return; }
+  btn.disabled = true; btn.textContent = 'Mengirim...';
+  try {
+    const fd = new FormData(f), data = {};
+    for (const k of new Set(fd.keys())) data[k] = fd.getAll(k).join('; ');
+    delete data.website;
+    data.access_key = ACCESS_KEY;
+    data.subject = '[Volunteer PremanTerminal] ' + data.nama;
+    data.from_name = 'Form Volunteer PremanTerminal';
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message);
+    f.reset(); f.style.display = 'none';
+    show('ok', 'Terima kasih sudah volunteer! 🙏🔴 Datamu sudah terkirim. Aku cek dulu, lalu kirim email langkah verifikasi kepemilikan. Cek folder Spam juga ya.');
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Kirim pendaftaran 🔴';
+    show('err', 'Gagal mengirim. Periksa koneksi lalu coba lagi.');
+  }
+});
+</script>
+</body>
+</html>
